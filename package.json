@@ -21,7 +21,7 @@
     "eslint": "^10",
     "globals": "^17",
     "husky": "^9",
-    "jiti": "^2.7.0",
+    "jiti": "^2",
     "nodemon": "^3",
     "prettier": "^3",
     "ts-node": "^10",

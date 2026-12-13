@@ -1,1 +1,85 @@
-maximum affordable budget
+<form action="/budget" method="post">
+
+  Annual gross income:
+  <input
+    type="text"
+    name="annual-gross-income"
+    value="{{breakdown.annualGrossIncome}}"
+  /><br />
+
+  Down payment amount:
+  <input
+    type="text"
+    name="down-payment"
+    value="{{breakdown.downPaymentAmount}}"
+  /><br />
+
+  Housing debt to income ratio:
+  <input
+    type="text"
+    name="debt-income-ratio"
+    value="{{breakdown.debtIncomeRatio}}"
+    placeholder="0.28"
+  /><br />
+
+  Mortgage rate:
+  <input
+    type="text"
+    name="mortgage-rate"
+    value="{{breakdown.annualMortgageRate}}"
+    placeholder="30"
+  /><br />
+
+  Mortgage term (years):
+  <input
+    type="text"
+    name="mortgage-years"
+    value="{{breakdown.mortgageTerm.years}}"
+    placeholder="0.01"
+  /><br />
+
+  Property tax rate:
+  <input
+    type="text"
+    name="property-tax"
+    value="{{breakdown.annualPropertyTaxRate}}"
+    placeholder="0.01"
+  /><br />
+
+  <input type="submit" value="Submit" />
+</form>
+
+{{#if breakdown}}
+  <div>
+    <table>
+      <tr><td>Annual gross income</td><td
+        >{breakdown.annualGrossIncome.toCurrency}</td></tr>
+      <tr><td>Monthly gross income</td><td
+        >{breakdown.monthlyGrossIncome.toCurrency}</td></tr>
+      <tr><td>Housing debt to income ratio</td><td
+        >{breakdown.debtIncomeRatio.toPercent}</td></tr>
+      <tr><td>Down payment amount</td><td
+        >{breakdown.downPaymentAmount.toCurrency}</td></tr>
+      <tr><td>Down payment percent</td><td
+        >{breakdown.downPaymentPercent.toPercent}</td></tr>
+      <tr><td>Monthly payment (total)</td><td
+        >{breakdown.monthlyPayment.toCurrency}</td></tr>
+      <tr><td>Monthly payment: loan repayment</td><td
+        >{breakdown.monthlyLoanRepayment.toCurrency}</td></tr>
+      <tr><td>Monthly payment: property tax</td><td
+        >{breakdown.monthlyPropertyTax.toCurrency}</td></tr>
+      <tr><td>Mortgage principle</td><td
+        >{breakdown.loanPrinciple.toCurrency}</td></tr>
+      <tr><td>Mortgage interest rate</td><td
+        >{breakdown.annualMortgageRate.toPercent}</td></tr>
+      <tr><td>Mortgage term in years</td><td
+        >{breakdown.mortgageTerm.getYears.toString}</td></tr>
+      <tr><td>Annual property tax rate</td><td
+        >{breakdown.annualPropertyTaxRate.toPercent}</td></tr>
+      <tr><td>Annual property tax payment</td><td
+        >{breakdown.annualPropertyTax.toCurrency}</td></tr>
+      <tr><td>Max home value budget</td><td
+        >{breakdown.homeValue.toCurrency}</td></tr>
+    </table>
+  </div>
+{{/if}}
