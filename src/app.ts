@@ -1,12 +1,37 @@
-import express, { type Express, type Request, type Response } from "express";
+import express, {
+  type Express,
+  type NextFunction,
+  type Request,
+  type Response,
+} from "express";
+import morgan from "morgan";
+import { runServer } from "./server.ts";
+import helmet from "helmet";
 
 const app: Express = express();
 
-app.get("/", (_: Request, res: Response) => {
-  res.send("Hello World!");
+app.use(helmet()); // Enable security headers.
+app.disable("x-powered-by"); // Disable server version header.
+app.use(morgan("combined")); // Enable logging.
+app.use(express.static("public")); // Enable static file hosting.
+app.set("view engine", "hbs"); // Configure template engine.
+
+app.get("/", (req: Request, res: Response) => {
+  res.render("index", { title: "Welcome" });
 });
 
-const port = 3000;
-app.listen(port, () => {
-  console.log(`listening on 0.0.0.0:${port}`);
+app.get("/bad", () => {
+  throw new Error("bad bad not good");
 });
+
+app.use((req: Request, res: Response) => {
+  res.status(404).render("error", { message: "page not found" });
+});
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
+  console.error(err);
+  res.status(500).render("error", { message: "internal server error" });
+});
+
+runServer(app, { port: 3000, hostname: "0.0.0.0" }); // Serve application.

@@ -1,0 +1,23 @@
+/* @import "fonts.css"; */
+@import url(https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,400,700);
+
+/* Generic elements. */
+
+body {
+  background-color: #ffffff;
+  font-size: 1em;
+  padding: 0px;
+  margin: 0px;
+  font-family: "Open Sans", sans-serif;
+}
+
+a,
+a:visited,
+a:active {
+  text-decoration: none;
+  color: #3f78a9;
+}
+
+a:hover {
+  color: #a94d3f;
+}
