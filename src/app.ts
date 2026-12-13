@@ -20,8 +20,12 @@ app.get("/", (req: Request, res: Response) => {
   res.render("index", { title: "Welcome" });
 });
 
-app.get("/bad", () => {
-  throw new Error("bad bad not good");
+app.get("/monthly", (req: Request, res: Response) => {
+  res.render("monthly", { title: "Welcome" });
+});
+
+app.get("/budget", (req: Request, res: Response) => {
+  res.render("budget", { title: "Welcome" });
 });
 
 app.use((req: Request, res: Response) => {
