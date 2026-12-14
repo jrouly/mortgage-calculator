@@ -8,10 +8,12 @@
   "scripts": {
     "dev": "nodemon src/app.ts",
     "build": "tsc",
-    "prepare": "husky",
+    "prepare": "husky || true",
     "format": "npm run format:prettier && npm run format:eslint",
     "format:prettier": "prettier --write --ignore-unknown .",
-    "format:eslint": "eslint"
+    "format:eslint": "eslint",
+    "docker:build": "docker build -t rg.fr-par.scw.cloud/images-fp1/mortgage-calculator:latest .",
+    "docker:push": "docker push rg.fr-par.scw.cloud/images-fp1/mortgage-calculator:latest"
   },
   "devDependencies": {
     "@eslint/js": "^10",

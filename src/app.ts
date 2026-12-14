@@ -21,4 +21,4 @@ app.use(appRouter); // Register application routes.
 app.use(notFound); // Register fall-thru NotFound handler.
 app.use(serverError); // Register fall-thru error handler.
 
-runServer(app, { port: 3000, hostname: "0.0.0.0" }); // Serve application.
+runServer(app, { port: 8080, hostname: "0.0.0.0" }); // Serve application.

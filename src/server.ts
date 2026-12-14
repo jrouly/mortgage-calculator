@@ -24,5 +24,12 @@ export const runServer = (app: Express, config: RunServer): Server => {
     }
   });
 
+  process.on("SIGINT", () => {
+    console.log("SIGTERM received: closing http server");
+    server.close(() => {
+      console.log("http server closed");
+    });
+  });
+
   return server;
 };
