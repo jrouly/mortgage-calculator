@@ -3,11 +3,11 @@ import { schema } from "./schema.ts";
 import { monthlyLoanPayment } from "./loan.ts";
 
 export const MonthlyPaymentInputSchema = z.object({
-  homeValue: schema.homeValue,
-  downPaymentPercentOrAmount: schema.downPaymentPercentOrAmount,
   annualMortgageRate: schema.annualMortgageRate,
-  mortgageTermYears: schema.mortgageTermYears,
   annualPropertyTaxRate: schema.annualPropertyTaxRate,
+  downPaymentPercentOrAmount: schema.downPaymentPercentOrAmount,
+  homeValue: schema.homeValue,
+  mortgageTermYears: schema.mortgageTermYears,
 });
 
 export type MonthlyPaymentInput = z.infer<typeof MonthlyPaymentInputSchema>;

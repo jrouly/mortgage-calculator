@@ -4,33 +4,26 @@ import { principalFromMonthlyLoanPayment } from "./loan.ts";
 
 export const MaxBudgetInputSchema = z.object({
   annualGrossIncome: schema.annualGrossIncome,
-  downPaymentAmount: schema.downPaymentAmount,
-  debtIncomeRatio: schema.debtIncomeRatio,
   annualMortgageRate: schema.annualMortgageRate,
-  mortgageTermYears: schema.mortgageTermYears,
   annualPropertyTaxRate: schema.annualPropertyTaxRate,
+  debtIncomeRatio: schema.debtIncomeRatio,
+  downPaymentAmount: schema.downPaymentAmount,
+  mortgageTermYears: schema.mortgageTermYears,
 });
 
 export type MaxBudgetInput = z.infer<typeof MaxBudgetInputSchema>;
 
 export interface MaxBudgetBreakdown {
-  readonly input: {
-    readonly annualGrossIncome: number;
-    readonly downPaymentAmount: number;
-    readonly debtIncomeRatio: number;
-    readonly annualMortgageRate: number;
-    readonly mortgageTermYears: number;
-    readonly annualPropertyTaxRate: number;
-  };
+  readonly input: MaxBudgetInput;
   readonly output: {
-    readonly monthlyGrossIncome: number;
-    readonly downPaymentPercent: number;
-    readonly monthlyPayment: number;
-    readonly monthlyLoanRepayment: number;
-    readonly monthlyPropertyTax: number;
-    readonly loanPrincipal: number;
-    readonly homeValue: number;
     readonly annualPropertyTaxAmount: number;
+    readonly downPaymentPercent: number;
+    readonly homeValue: number;
+    readonly loanPrincipal: number;
+    readonly monthlyGrossIncome: number;
+    readonly monthlyLoanRepayment: number;
+    readonly monthlyPayment: number;
+    readonly monthlyPropertyTax: number;
   };
 }
 
@@ -90,14 +83,14 @@ export function calculateMaximumAffordableBudgetPayment(
   return {
     input,
     output: {
-      monthlyGrossIncome: monthlyGrossIncome,
-      downPaymentPercent: downPaymentPercent,
-      monthlyPayment: monthlyPayment,
-      monthlyLoanRepayment: monthlyLoanRepayment,
-      monthlyPropertyTax: monthlyPropertyTaxAmount,
-      loanPrincipal: loanPrincipal,
-      homeValue: Number(homeValue.toFixed(2)),
       annualPropertyTaxAmount: Number(annualPropertyTaxAmount.toFixed(2)),
+      downPaymentPercent: downPaymentPercent,
+      homeValue: Number(homeValue.toFixed(2)),
+      loanPrincipal: loanPrincipal,
+      monthlyGrossIncome: monthlyGrossIncome,
+      monthlyLoanRepayment: monthlyLoanRepayment,
+      monthlyPayment: monthlyPayment,
+      monthlyPropertyTax: monthlyPropertyTaxAmount,
     },
   };
 }
