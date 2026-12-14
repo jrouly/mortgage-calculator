@@ -1,47 +1,42 @@
+{{#*inline "formRow" }}
+  <tr>
+    <td><code><label for="{{fieldName}}">{{fieldName}}</label></code></td>
+    <td><input type="text"
+               name="{{fieldName}}"
+               id="{{fieldName}}"
+               value="{{lookup breakdown.input fieldName}}"
+               {{#if default}}placeholder="{{default}}"{{/if}}/></td>
+    <td>{{description}}</td>
+  </tr>
+{{/inline}}
+
 <p>Calculate the monthly payment expected for a given home and mortgage
   parameters.</p>
 
 <form action="/monthly" method="post">
+  <table>
+    <thead>
+    <tr>
+      <td>Field</td>
+      <td>Input</td>
+      <td>Allowed values</td>
+    </tr>
+    </thead>
+    <tbody>
+    {{> formRow fieldName="homeValue" description="Total home value ($)" }}
+    {{> formRow fieldName="downPaymentPercentOrAmount" description="Down payment amount as a percentage (0-1) or a dollar value (>1)" default="0.2" }}
+    {{> formRow fieldName="annualMortgageRate" description="Mortgage interest rate as a percentage (0-1)" default="0.05" }}
+    {{> formRow fieldName="mortgageTermYears" description="Mortgage term in years" default="30" }}
+    {{> formRow fieldName="annualPropertyTaxRate" description="Property tax rate as a percentage (0-1)" default="0.01" }}
+    </tbody>
+  </table>
 
-  Total home value:
-  <input type="text" name="homeValue" value="{{breakdown.homeValue}}" /><br />
-
-  Down payment amount - percent (0-1) or dollar value (&gt;1):
-  <input
-    type="text"
-    name="downPaymentPercentOrAmount"
-    value="{{breakdown.downPaymentAmount}}"
-  /><br />
-
-  Mortgage interest rate:
-  <input
-    type="text"
-    name="mortgageRate"
-    value="{{breakdown.annualMortgageRate}}"
-    placeholder="0.04"
-  /><br />
-
-  Mortgage term in years:
-  <input
-    type="text"
-    name="mortgageTermYears"
-    value="{{breakdown.mortgageTermYears}}"
-    placeholder="30"
-  /><br />
-
-  Property tax rate:
-  <input
-    type="text"
-    name="propertyTaxRate"
-    value="{{breakdown.annualPropertyTaxRate}}"
-    placeholder="0.01"
-  /><br />
-
-  <input type="submit" value="Submit" />
+  <input type="submit" value="Submit"/>
+  <input type="reset" value="Reset"/>
 </form>
 
 {{#if error}}
-  <pre>{{toJSON error}}</pre>
+  <pre style="color: darkred">{{toJSON error}}</pre>
 {{/if}}
 
 {{#if breakdown}}

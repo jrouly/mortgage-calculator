@@ -6,36 +6,40 @@ export const MaxBudgetInputSchema = z.object({
   annualGrossIncome: schema.annualGrossIncome,
   downPaymentAmount: schema.downPaymentAmount,
   debtIncomeRatio: schema.debtIncomeRatio,
-  mortgageRate: schema.mortgageRate,
+  annualMortgageRate: schema.annualMortgageRate,
   mortgageTermYears: schema.mortgageTermYears,
-  propertyTaxRate: schema.propertyTaxRate,
+  annualPropertyTaxRate: schema.annualPropertyTaxRate,
 });
 
 export type MaxBudgetInput = z.infer<typeof MaxBudgetInputSchema>;
 
 export interface MaxBudgetBreakdown {
-  readonly annualGrossIncome: number;
-  readonly monthlyGrossIncome: number;
-  readonly debtIncomeRatio: number;
-  readonly downPaymentAmount: number;
-  readonly downPaymentPercent: number;
-  readonly monthlyPayment: number;
-  readonly monthlyLoanRepayment: number;
-  readonly monthlyPropertyTax: number;
-  readonly loanPrincipal: number;
-  readonly homeValue: number;
-  readonly annualMortgageRate: number;
-  readonly mortgageTermYears: number;
-  readonly annualPropertyTaxRate: number;
-  readonly annualPropertyTaxAmount: number;
+  readonly input: {
+    readonly annualGrossIncome: number;
+    readonly downPaymentAmount: number;
+    readonly debtIncomeRatio: number;
+    readonly annualMortgageRate: number;
+    readonly mortgageTermYears: number;
+    readonly annualPropertyTaxRate: number;
+  };
+  readonly output: {
+    readonly monthlyGrossIncome: number;
+    readonly downPaymentPercent: number;
+    readonly monthlyPayment: number;
+    readonly monthlyLoanRepayment: number;
+    readonly monthlyPropertyTax: number;
+    readonly loanPrincipal: number;
+    readonly homeValue: number;
+    readonly annualPropertyTaxAmount: number;
+  };
 }
 
 function estimateMonthlyPropertyTax(
   monthlyPayment: number,
   downPayment: number,
-  mortgageRate: number,
+  annualMortgageRate: number,
   mortgageTermYears: number,
-  propertyTaxRate: number,
+  annualPropertyTaxRate: number,
 ): number {
   const estimates: [number, number][] = Array.from(
     { length: Math.floor(monthlyPayment) + 1 },
@@ -43,12 +47,12 @@ function estimateMonthlyPropertyTax(
       const loanRepayment = monthlyPayment - propertyTax;
       const principal = principalFromMonthlyLoanPayment(
         loanRepayment,
-        mortgageRate,
+        annualMortgageRate,
         mortgageTermYears,
       );
       const homeValue = principal + downPayment;
 
-      const annualPropertyTax = homeValue * propertyTaxRate;
+      const annualPropertyTax = homeValue * annualPropertyTaxRate;
       const monthlyPropertyTax = annualPropertyTax / 12;
 
       return [propertyTax, Math.abs(monthlyPropertyTax - propertyTax)];
@@ -60,7 +64,6 @@ function estimateMonthlyPropertyTax(
   )[0];
 }
 
-/** Determine maximum affordable home price. */
 export function calculateMaximumAffordableBudgetPayment(
   input: MaxBudgetInput,
 ): MaxBudgetBreakdown {
@@ -70,34 +73,31 @@ export function calculateMaximumAffordableBudgetPayment(
   const monthlyPropertyTaxAmount = estimateMonthlyPropertyTax(
     monthlyPayment,
     input.downPaymentAmount,
-    input.mortgageRate,
+    input.annualMortgageRate,
     input.mortgageTermYears,
-    input.propertyTaxRate,
+    input.annualPropertyTaxRate,
   );
   const annualPropertyTaxAmount = monthlyPropertyTaxAmount * 12;
   const monthlyLoanRepayment = monthlyPayment - monthlyPropertyTaxAmount;
   const loanPrincipal = principalFromMonthlyLoanPayment(
     monthlyLoanRepayment,
-    input.mortgageRate,
+    input.annualMortgageRate,
     input.mortgageTermYears,
   );
   const homeValue = loanPrincipal + input.downPaymentAmount;
   const downPaymentPercent = input.downPaymentAmount / homeValue;
 
   return {
-    annualGrossIncome: input.annualGrossIncome,
-    monthlyGrossIncome: monthlyGrossIncome,
-    debtIncomeRatio: input.debtIncomeRatio,
-    downPaymentAmount: input.downPaymentAmount,
-    downPaymentPercent: downPaymentPercent,
-    monthlyPayment: monthlyPayment,
-    monthlyLoanRepayment: monthlyLoanRepayment,
-    monthlyPropertyTax: monthlyPropertyTaxAmount,
-    loanPrincipal: loanPrincipal,
-    homeValue: homeValue,
-    annualMortgageRate: input.mortgageRate,
-    mortgageTermYears: input.mortgageTermYears,
-    annualPropertyTaxRate: input.propertyTaxRate,
-    annualPropertyTaxAmount: annualPropertyTaxAmount,
+    input,
+    output: {
+      monthlyGrossIncome: monthlyGrossIncome,
+      downPaymentPercent: downPaymentPercent,
+      monthlyPayment: monthlyPayment,
+      monthlyLoanRepayment: monthlyLoanRepayment,
+      monthlyPropertyTax: monthlyPropertyTaxAmount,
+      loanPrincipal: loanPrincipal,
+      homeValue: Number(homeValue.toFixed(2)),
+      annualPropertyTaxAmount: Number(annualPropertyTaxAmount.toFixed(2)),
+    },
   };
 }

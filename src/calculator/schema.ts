@@ -14,7 +14,7 @@ export const schema = {
   downPaymentPercentOrAmount: coalesce(z.coerce.number().gte(0).default(0.2)),
   downPaymentAmount: coalesce(z.coerce.number().gte(0)),
   homeValue: coalesce(z.coerce.number().gt(0)),
-  mortgageRate: coalesce(z.coerce.number().gt(0).lt(1).default(0.4)),
+  annualMortgageRate: coalesce(z.coerce.number().gt(0).lt(1).default(0.05)),
   mortgageTermYears: coalesce(z.coerce.number().gt(0).default(30)),
-  propertyTaxRate: coalesce(z.coerce.number().gt(0).lt(1).default(0.01)),
+  annualPropertyTaxRate: coalesce(z.coerce.number().gt(0).lt(1).default(0.01)),
 };

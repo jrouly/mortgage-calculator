@@ -1,56 +1,43 @@
+{{#*inline "formRow" }}
+  <tr>
+    <td><code><label for="{{fieldName}}">{{fieldName}}</label></code></td>
+    <td><input type="text"
+               name="{{fieldName}}"
+               id="{{fieldName}}"
+               value="{{lookup breakdown.input fieldName}}"
+               {{#if default}}placeholder="{{default}}"{{/if}}/></td>
+    <td>{{description}}</td>
+  </tr>
+{{/inline}}
+
+<p>Estimate the maximum affordable home price given your income, available down payment, and desired monthly
+  debt-to-income ratio.</p>
+
 <form action="/budget" method="post">
+  <table>
+    <thead>
+    <tr>
+      <td>Field</td>
+      <td>Input</td>
+      <td>Allowed values</td>
+    </tr>
+    </thead>
+    <tbody>
+    {{> formRow fieldName="annualGrossIncome" description="Annual gross income ($)" }}
+    {{> formRow fieldName="downPaymentAmount" description="Available down payment ($)" }}
+    {{> formRow fieldName="debtIncomeRatio" description="Desired debt-to-income ratio (0-1)" default="0.30" }}
+    {{> formRow fieldName="annualMortgageRate" description="Mortgage interest rate as a percentage (0-1)" default="0.05" }}
+    {{> formRow fieldName="mortgageTermYears" description="Mortgage term in years" default="30" }}
+    {{> formRow fieldName="annualPropertyTaxRate" description="Property tax rate as a percentage (0-1)" default="0.01" }}
+    </tbody>
+  </table>
 
-  Annual gross income:
-  <input
-    type="number"
-    name="annualGrossIncome"
-    value="{{breakdown.annualGrossIncome}}"
-  /><br />
-
-  Down payment amount:
-  <input
-    type="number"
-    name="downPaymentAmount"
-    value="{{breakdown.downPaymentAmount}}"
-  /><br />
-
-  Housing debt to income ratio:
-  <input
-    type="number"
-    name="debtIncomeRatio"
-    value="{{breakdown.debtIncomeRatio}}"
-    placeholder="0.30"
-  /><br />
-
-  Mortgage rate:
-  <input
-    type="text"
-    name="mortgageRate"
-    value="{{breakdown.annualMortgageRate}}"
-    placeholder="0.4"
-  /><br />
-
-  Mortgage term (years):
-  <input
-    type="text"
-    name="mortgageTermYears"
-    value="{{breakdown.mortgageTermYears}}"
-    placeholder="30"
-  /><br />
-
-  Property tax rate:
-  <input
-    type="text"
-    name="propertyTaxRate"
-    value="{{breakdown.annualPropertyTaxRate}}"
-    placeholder="0.01"
-  /><br />
-
-  <input type="submit" value="Submit" />
+  <input type="submit" value="Submit"/>
+  <input type="reset" value="Reset"/>
 </form>
 
 {{#if error}}
-  <pre>{{toJSON error}}</pre>
+  <pre style="color: darkred">{{toJSON error}}</pre>
 {{/if}}
 
 {{#if breakdown}}
